@@ -1,0 +1,302 @@
+[
+  {
+    "slug": "new-era-real-estate",
+    "nombre": "New Era Real Estate",
+    "categoria": "Correduría Inmobiliaria",
+    "eslogan": "Compra, venta e inversión inmobiliaria en Louisville con asesoría bilingüe (EN/ES)",
+    "logoUrl": "/demo/assets/logos/new-era.webp",
+    "logoBg": "#0F1117",
+    "bannerUrl": "/demo/assets/gallery/newera-d-640.webp",
+    "colorPrimario": "#C9A96E",
+    "personaContacto": "Yeilen Contreras · Principal Broker",
+    "oferta": {
+      "titulo": "Valuación Profesional de tu Casa GRATIS (CMA) + Guía de Compradores",
+      "descripcion": "Descubre el valor real de tu propiedad hoy en Louisville o recibe pre-aprobación personalizada sin compromiso.",
+      "codigoCupon": "NEWERA2026",
+      "vigencia": "Válido todo el mes · Campaña Direct Mail"
+    },
+    "contacto": {
+      "telefono": "+1 (502) 500-0409",
+      "whatsapp": "15025000409",
+      "mensajeWhatsappPrellenado": "Hola New Era Real Estate, escaneé su postal Direct Mail y quiero reclamar mi valuación CMA gratuita (Cupón NEWERA2026).",
+      "email": "newerabroker25@gmail.com",
+      "sitioWeb": "https://www.neweraky.com",
+      "direccionTexto": "6501 Shepherdsville Rd, Suite 119, Louisville, KY 40219",
+      "googleMapsUrl": "https://maps.google.com/?q=6501+Shepherdsville+Road+Suite+119+Louisville+KY+40219"
+    },
+    "horarios": [
+      { "dias": "Lunes a Viernes", "horas": "9:00 AM – 6:30 PM" },
+      { "dias": "Sábados", "horas": "10:00 AM – 4:00 PM" },
+      { "dias": "Domingos", "horas": "Citas privadas (Showings)" }
+    ],
+    "resenas": {
+      "promedio": 4.9,
+      "total": 148,
+      "testimonios": [
+        {
+          "autor": "Carlos & Daniela R.",
+          "texto": "Nos guiaron en español desde la pre-aprobación hasta recibir las llaves en menos de 30 días.",
+          "fecha": "Hace 2 semanas",
+          "estrellas": 5
+        },
+        {
+          "autor": "Marcos P.",
+          "texto": "Vendimos nuestra casa en Fern Creek por encima del precio esperado gracias a su estrategia de lanzamiento.",
+          "fecha": "Hace 1 mes",
+          "estrellas": 5
+        }
+      ]
+    },
+    "galeria": [
+      { "url": "/demo/assets/gallery/newera-d-640.webp", "caption": "Plataforma MLS & Mapa de Propiedades" },
+      { "url": "/demo/assets/gallery/newera-m-480.webp", "caption": "Búsqueda Móvil Bilingüe" },
+      { "url": "/demo/assets/gallery/newera-poster.jpg", "caption": "Propiedades Residenciales en Louisville" },
+      { "url": "/demo/assets/gallery/newera-arm-desk-poster.jpg", "caption": "Asesoría Inmediata con Equipo Local" }
+    ],
+    "redes": {
+      "instagram": "https://www.instagram.com/",
+      "facebook": "https://www.facebook.com/",
+      "tiktok": "https://www.tiktok.com/"
+    }
+  },
+  {
+    "slug": "la-bonita-jewelry",
+    "nombre": "La Bonita Jewelry",
+    "categoria": "Joyería Fina · Oro 10K y 14K",
+    "eslogan": "Oro sólido certificado de 10K y 14K, diseños exclusivos y compra de oro al mejor precio",
+    "logoUrl": "/demo/assets/logos/la-bonita.webp",
+    "logoBg": "#141019",
+    "bannerUrl": "/demo/assets/gallery/labonita-reimagined-poster.jpg",
+    "colorPrimario": "#D4AF37",
+    "personaContacto": "La Bonita Jewelry · Atención VIP",
+    "oferta": {
+      "titulo": "15% OFF en Joyería de Oro 14K + Limpieza Ultrasónica Gratis",
+      "descripcion": "Presenta este cupón digital en tienda o aplícalo en tu pedido online. Incluye tasación gratuita de tus piezas.",
+      "codigoCupon": "ORO14K",
+      "vigencia": "Exclusivo Postal Direct Mail · Válido 30 días"
+    },
+    "contacto": {
+      "telefono": "+1 (502) 555-0148",
+      "whatsapp": "15025550148",
+      "mensajeWhatsappPrellenado": "Hola La Bonita Jewelry, vi su postal y quiero aprovechar el 15% OFF con el código ORO14K.",
+      "email": "contacto@labonitajewelry.com",
+      "sitioWeb": "https://www.labonitajewelry.com",
+      "direccionTexto": "Louisville, KY · Showroom & Envíos a todo EE.UU.",
+      "googleMapsUrl": "https://maps.google.com/?q=Louisville+KY+40219"
+    },
+    "horarios": [
+      { "dias": "Lunes a Viernes", "horas": "10:30 AM – 7:00 PM" },
+      { "dias": "Sábados", "horas": "10:00 AM – 6:00 PM" },
+      { "dias": "Domingos", "horas": "12:00 PM – 5:00 PM" }
+    ],
+    "resenas": {
+      "promedio": 5.0,
+      "total": 214,
+      "testimonios": [
+        {
+          "autor": "Valeria M.",
+          "texto": "Compré un esclava 14K para regalo y la calidad y presentación superaron todas mis expectativas.",
+          "fecha": "Hace 5 días",
+          "estrellas": 5
+        },
+        {
+          "autor": "Yosvani G.",
+          "texto": "Excelente atención, me cotizaron mis prendas al momento con su calculadora diaria de oro.",
+          "fecha": "Hace 3 semanas",
+          "estrellas": 5
+        }
+      ]
+    },
+    "galeria": [
+      { "url": "/demo/assets/gallery/labonita-reimagined-poster.jpg", "caption": "Colección Reimagined · Oro Sólido 14K" },
+      { "url": "/demo/assets/gallery/labonita-d-640.webp", "caption": "Catálogo Online & Calculadora de Oro" },
+      { "url": "/demo/assets/gallery/labonita-marble-poster.jpg", "caption": "Dirección de Arte & Piezas Clásicas" },
+      { "url": "/demo/assets/gallery/labonita-m-480.webp", "caption": "Anillos, Cadenas y Pulseras 10K/14K" }
+    ],
+    "redes": {
+      "instagram": "https://www.instagram.com/",
+      "facebook": "https://www.facebook.com/",
+      "tiktok": "https://www.tiktok.com/"
+    }
+  },
+  {
+    "slug": "elys-charcuterie",
+    "nombre": "Ely’s Charcuterie",
+    "categoria": "Charcutería Gourmet & Eventos",
+    "eslogan": "Tablas artesanales, grazing boxes y mesas de charcutería para tus celebraciones",
+    "logoUrl": "/demo/assets/logos/elys.webp",
+    "logoBg": "#1C0C11",
+    "bannerUrl": "/demo/assets/gallery/elys-bag-820.webp",
+    "colorPrimario": "#B22234",
+    "personaContacto": "Ely’s Atelier · Pedidos & Eventos",
+    "oferta": {
+      "titulo": "20% OFF en Tu Primera Grazing Box o Tabla Gourmet de Temporada",
+      "descripcion": "Quesos madurados, charcutería fina, frutas frescas y empaque boutique listos para sorprender en cualquier ocasión.",
+      "codigoCupon": "ELYS20",
+      "vigencia": "Válido en reservas con 48h de anticipación"
+    },
+    "contacto": {
+      "telefono": "+1 (502) 555-0192",
+      "whatsapp": "15025550192",
+      "mensajeWhatsappPrellenado": "Hola Ely's Charcuterie, escaneé su tarjeta Direct Mail y quiero pedir una tabla con el código ELYS20.",
+      "email": "orders@elyscharcuterie.com",
+      "sitioWeb": "https://www.elyscharcuterie.com",
+      "direccionTexto": "Louisville, KY · Entrega Local & Catering",
+      "googleMapsUrl": "https://maps.google.com/?q=Louisville+KY"
+    },
+    "horarios": [
+      { "dias": "Martes a Viernes", "horas": "9:00 AM – 6:00 PM" },
+      { "dias": "Sábados", "horas": "9:00 AM – 5:00 PM" },
+      { "dias": "Domingos", "horas": "Entregas de eventos programados" }
+    ],
+    "resenas": {
+      "promedio": 4.9,
+      "total": 96,
+      "testimonios": [
+        {
+          "autor": "Sofía L.",
+          "texto": "La mesa de charcutería para nuestro aniversario fue la estrella de la noche. Todo fresquísimo.",
+          "fecha": "Hace 1 semana",
+          "estrellas": 5
+        },
+        {
+          "autor": "Andrea T.",
+          "texto": "Pedí 15 grazing cups para una reunión corporativa y llegaron impecables con sus bolsas doradas.",
+          "fecha": "Hace 3 semanas",
+          "estrellas": 5
+        }
+      ]
+    },
+    "galeria": [
+      { "url": "/demo/assets/gallery/elys-bag-820.webp", "caption": "Empaque Boutique & Grazing Cups" },
+      { "url": "/demo/assets/gallery/elys-d-640.webp", "caption": "Colecciones por Ocasión y Temporada" },
+      { "url": "/demo/assets/gallery/elys-cards-640.webp", "caption": "Detalles de Marca & Tarjetas de Regalo" },
+      { "url": "/demo/assets/gallery/elys-m-480.webp", "caption": "Catálogo Rápido para Pedidos" }
+    ],
+    "redes": {
+      "instagram": "https://www.instagram.com/",
+      "facebook": "https://www.facebook.com/",
+      "tiktok": "https://www.tiktok.com/"
+    }
+  },
+  {
+    "slug": "prime-stone-builders",
+    "nombre": "Prime Stone Builders",
+    "categoria": "Construcción & Remodelación",
+    "eslogan": "Remodelación residencial de alto nivel, cocinas, baños, piedra y decks a la medida",
+    "logoUrl": "/demo/assets/logos/primestone.webp",
+    "logoBg": "#0B1324",
+    "bannerUrl": "/demo/assets/gallery/primestone-desk-poster.jpg",
+    "colorPrimario": "#2589F5",
+    "personaContacto": "Prime Stone Builders LLC · Estimados",
+    "oferta": {
+      "titulo": "Visita Técnica + Render 3D de tu Remodelación GRATIS ($250 de Valor)",
+      "descripcion": "Visualiza tu cocina, deck o fachada en 3D antes de construir. Válido para proyectos residenciales en Louisville y alrededores.",
+      "codigoCupon": "PRIME3D",
+      "vigencia": "Cupos limitados · Válido este mes"
+    },
+    "contacto": {
+      "telefono": "+1 (502) 555-0164",
+      "whatsapp": "15025550164",
+      "mensajeWhatsappPrellenado": "Hola Prime Stone Builders, vi su postal y quiero agendar mi visita técnica + render 3D gratis (Código PRIME3D).",
+      "email": "estimates@primestonebuildersllc.com",
+      "sitioWeb": "https://www.primestonebuildersllc.com",
+      "direccionTexto": "Louisville, KY & Southern Indiana",
+      "googleMapsUrl": "https://maps.google.com/?q=Louisville+KY"
+    },
+    "horarios": [
+      { "dias": "Lunes a Viernes", "horas": "7:30 AM – 6:00 PM" },
+      { "dias": "Sábados", "horas": "8:30 AM – 2:00 PM" },
+      { "dias": "Domingos", "horas": "Cerrado" }
+    ],
+    "resenas": {
+      "promedio": 4.9,
+      "total": 112,
+      "testimonios": [
+        {
+          "autor": "Roberto H.",
+          "texto": "Remodelaron nuestra cocina y deck exterior tal como se veía en el plano 3D. Cumplieron cada fecha.",
+          "fecha": "Hace 10 días",
+          "estrellas": 5
+        },
+        {
+          "autor": "Jennifer K.",
+          "texto": "Limpieza impecable durante toda la obra y acabados de piedra espectaculares.",
+          "fecha": "Hace 1 mes",
+          "estrellas": 5
+        }
+      ]
+    },
+    "galeria": [
+      { "url": "/demo/assets/gallery/primestone-desk-poster.jpg", "caption": "Arquitectura & Construcción Residencial" },
+      { "url": "/demo/assets/gallery/plan-render-brick-720.webp", "caption": "Renders 3D de Fachadas y Exteriores" },
+      { "url": "/demo/assets/gallery/plan-deck-3d-720.webp", "caption": "Diseño Estructural de Decks y Terrazas" },
+      { "url": "/demo/assets/gallery/primestone-poster.jpg", "caption": "Proyectos Terminados en Kentucky" }
+    ],
+    "redes": {
+      "instagram": "https://www.instagram.com/",
+      "facebook": "https://www.facebook.com/",
+      "tiktok": "https://www.tiktok.com/"
+    }
+  },
+  {
+    "slug": "lucky-shaker",
+    "nombre": "Lucky Shaker",
+    "categoria": "Cócteles Artesanales & Barra Móvil",
+    "eslogan": "Cócteles en lata con fruta real y servicio de barra móvil premium para eventos",
+    "logoUrl": "/demo/assets/logos/lucky-shaker.webp",
+    "logoBg": "#150D1E",
+    "bannerUrl": "/demo/assets/gallery/lucky-desk-poster.jpg",
+    "colorPrimario": "#E83E8C",
+    "personaContacto": "Lucky Shaker Supply · Eventos & Pedidos",
+    "oferta": {
+      "titulo": "15% OFF Online o 4-Pack de Cortesía al Reservar tu Barra Móvil",
+      "descripcion": "Ideal para bodas, fiestas privadas y lanzamientos. Sabores tropicales artesanales listos para enfriar y disfrutar.",
+      "codigoCupon": "SHAKE15",
+      "vigencia": "Válido en compras online y eventos 2026"
+    },
+    "contacto": {
+      "telefono": "+1 (502) 555-0183",
+      "whatsapp": "15025550183",
+      "mensajeWhatsappPrellenado": "Hola Lucky Shaker! Escaneé su postal Direct Mail y quiero usar el código SHAKE15.",
+      "email": "cheers@luckyshakersupply.com",
+      "sitioWeb": "https://luckyshakersupply.com",
+      "direccionTexto": "Louisville, KY · Tienda Online & Barra Móvil",
+      "googleMapsUrl": "https://maps.google.com/?q=Louisville+KY"
+    },
+    "horarios": [
+      { "dias": "Lunes a Jueves", "horas": "10:00 AM – 6:00 PM" },
+      { "dias": "Viernes y Sábados", "horas": "10:00 AM – 10:00 PM (Eventos)" },
+      { "dias": "Domingos", "horas": "Pedidos Online 24/7" }
+    ],
+    "resenas": {
+      "promedio": 4.8,
+      "total": 174,
+      "testimonios": [
+        {
+          "autor": "Camila V.",
+          "texto": "Contratamos la barra móvil para nuestra boda y las latas de Piña Colada volaron en minutos.",
+          "fecha": "Hace 6 días",
+          "estrellas": 5
+        },
+        {
+          "autor": "Luis D.",
+          "texto": "Sabor natural increíble y el envío llegó frío y puntual para el fin de semana.",
+          "fecha": "Hace 2 semanas",
+          "estrellas": 5
+        }
+      ]
+    },
+    "galeria": [
+      { "url": "/demo/assets/gallery/lucky-can-820.webp", "caption": "Edición Piña Colada con Fruta Real" },
+      { "url": "/demo/assets/gallery/lucky-3d-720.webp", "caption": "Packs Artesanales Listos para Servir" },
+      { "url": "/demo/assets/gallery/lucky-m-820.webp", "caption": "Tienda Móvil & Selección de Sabores" },
+      { "url": "/demo/assets/gallery/lucky-desk-poster.jpg", "caption": "Servicio de Barra Móvil para Eventos" }
+    ],
+    "redes": {
+      "instagram": "https://www.instagram.com/",
+      "facebook": "https://www.facebook.com/",
+      "tiktok": "https://www.tiktok.com/"
+    }
+  }
+]

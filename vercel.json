@@ -121,6 +121,30 @@
       "destination": "/admin.html"
     },
     {
+      "source": "/contrato/la-bonita",
+      "destination": "/contrato/la-bonita/index.html"
+    },
+    {
+      "source": "/contrato/la-bonita/",
+      "destination": "/contrato/la-bonita/index.html"
+    },
+    {
+      "source": "/demo",
+      "destination": "/demo/index.html"
+    },
+    {
+      "source": "/demo/",
+      "destination": "/demo/index.html"
+    },
+    {
+      "source": "/demo/c/:slug",
+      "destination": "/demo/index.html"
+    },
+    {
+      "source": "/c/:slug",
+      "destination": "/demo/index.html"
+    },
+    {
       "source": "/((?!_vercel/).*)",
       "destination": "/index.html"
     }

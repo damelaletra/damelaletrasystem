@@ -9,6 +9,7 @@ import { cascadingEngine } from "./src/core/cascading.js";
 import { channels } from "./src/core/channels.js";
 import { getObservabilityMetrics } from "./src/core/observability.js";
 import { stripeService } from "./src/core/stripeService.js";
+import { getContractState, signContract, confirmContractPayment } from "./src/core/contracts.js";
 
 import { providerOnboarding } from "./src/core/providerOnboarding.js";
 import { cognitiveEngine } from "./src/core/cognitiveEngine.js";
@@ -46,6 +47,12 @@ app.get(["/admin", "/admin.html"], (req, res) => {
 });
 app.get(["/provider", "/provider.html"], (req, res) => {
   res.sendFile(path.join(__dirname, "public", "provider.html"));
+});
+app.get(["/contrato/la-bonita", "/contrato/la-bonita/"], (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "contrato", "la-bonita", "index.html"));
+});
+app.get(["/demo", "/demo/", "/demo/c/:slug", "/c/:slug"], (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "demo", "index.html"));
 });
 
 // Health check
@@ -637,10 +644,58 @@ app.post("/api/webhooks/stripe", async (req, res) => {
   try {
     const event = req.body;
     await stripeService.handleWebhookEvent(event);
+    if (event?.type === "checkout.session.completed") {
+      const session = event.data?.object;
+      const slug = session?.metadata?.contract_slug || (session?.payment_link === "plink_1UcrP1B83HpvZvQkeEvUXKIS" ? "la-bonita" : null);
+      if (slug && session?.id) {
+        await confirmContractPayment(slug, session.id, "webhook");
+      }
+    }
     return res.json({ received: true });
   } catch (err) {
     console.error("[STRIPE WEBHOOK ERROR]", err);
     return res.status(400).send(`Webhook Error: ${err.message}`);
+  }
+});
+
+// 9b. Digital Contracts & Stripe Payment Link Integration
+app.get("/api/contracts/:slug", async (req, res) => {
+  const contract = await getContractState(req.params.slug);
+  if (!contract) return res.status(404).json({ error: "Contrato no encontrado" });
+  return res.json({ success: true, contract });
+});
+
+app.post("/api/contracts/:slug/sign", async (req, res) => {
+  try {
+    const result = await signContract(req.params.slug, req.body, {
+      ip: req.headers["x-forwarded-for"] || req.socket?.remoteAddress || null,
+      userAgent: req.headers["user-agent"] || null
+    });
+    if (result.error) {
+      return res.status(result.status || 400).json({ error: result.error });
+    }
+    return res.json({
+      success: true,
+      alreadySigned: result.alreadySigned,
+      contract: result.contract,
+      paymentUrl: result.paymentUrl
+    });
+  } catch (err) {
+    console.error("[CONTRACT SIGN ERROR]", err);
+    return res.status(500).json({ error: "No se pudo registrar la firma." });
+  }
+});
+
+app.post("/api/contracts/:slug/confirm-payment", async (req, res) => {
+  try {
+    const result = await confirmContractPayment(req.params.slug, req.body?.sessionId, "redirect");
+    if (result.error) {
+      return res.status(result.status || 400).json({ error: result.error });
+    }
+    return res.json({ success: true, contract: result.contract });
+  } catch (err) {
+    console.error("[CONTRACT PAYMENT CONFIRM ERROR]", err);
+    return res.status(500).json({ error: "No se pudo confirmar el pago." });
   }
 });
 

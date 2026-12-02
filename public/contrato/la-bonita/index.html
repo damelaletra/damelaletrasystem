@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Contrato de Servicios · La Bonita Joyería × Dame la Letra LLC</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0e0a14" />
+  <link rel="icon" href="/hola/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/hola/favicon-32.png" sizes="32x32" type="image/png" />
+  <style>
+    :root {
+      --bg: #0e0a14;
+      --bg-elev: #171122;
+      --gold: #e5b94c;
+      --gold-deep: #b88922;
+      --paper: #ffffff;
+      --ink: #171a22;
+      --ink-muted: #525968;
+      --border: #e2dfd7;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --warn-bg: #fffbeb;
+      --warn-ink: #92400e;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(900px 420px at 50% 0%, rgba(229, 185, 76, 0.14), transparent 65%),
+        radial-gradient(700px 500px at 90% 20%, rgba(122, 40, 203, 0.18), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+
+    /* Sticky Top Action Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(14, 10, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(229, 185, 76, 0.25);
+      color: #f8f5ee;
+      padding: 12px 20px;
+    }
+    .top-bar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .top-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .contract-code {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .step-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #c8c1d4;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .pill.done {
+      background: rgba(22, 163, 74, 0.2);
+      border-color: rgba(74, 222, 128, 0.5);
+      color: #86efac;
+    }
+    .pill.active {
+      background: rgba(229, 185, 76, 0.18);
+      border-color: rgba(229, 185, 76, 0.55);
+      color: #fde68a;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-outline-light {
+      background: transparent;
+      color: #f5efe6;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--gold);
+    }
+    .btn-gold-sm {
+      background: var(--gold);
+      color: #120c1b;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-gold-sm:hover { filter: brightness(1.06); }
+
+    /* Container & Status Banner */
+    .wrap {
+      max-width: 920px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+    }
+
+    .status-banner {
+      display: none;
+      margin-bottom: 18px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(229, 185, 76, 0.35);
+      background: #171122;
+      color: #f8f5ee;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .status-banner.visible { display: flex; }
+    .status-banner.is-paid {
+      border-color: rgba(74, 222, 128, 0.45);
+      background: linear-gradient(135deg, rgba(20, 83, 45, 0.45), rgba(14, 10, 20, 0.96));
+    }
+    .status-banner.is-signed {
+      border-color: rgba(229, 185, 76, 0.55);
+      background: linear-gradient(135deg, rgba(120, 83, 18, 0.3), rgba(23, 17, 34, 0.96));
+    }
+    .banner-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .banner-sub {
+      font-size: 13px;
+      color: #d6d0df;
+    }
+
+    /* Legal Paper Sheet */
+    .paper {
+      background: var(--paper);
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(229, 185, 76, 0.35);
+      overflow: hidden;
+    }
+
+    .doc-header {
+      background: linear-gradient(135deg, #120d1a 0%, #1d152a 100%);
+      color: #f8f5ee;
+      padding: 28px 40px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .logos-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(229, 185, 76, 0.25);
+    }
+    .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-dll {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+    }
+    .logo-lb {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+    .doc-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .doc-title {
+      font-family: var(--serif);
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .doc-subtitle {
+      font-size: 13.5px;
+      color: #dfd7ea;
+      font-weight: 500;
+    }
+
+    .doc-body {
+      padding: 36px 44px 44px;
+      font-size: 14.5px;
+      color: #1f2430;
+    }
+
+    .intro-box {
+      background: #faf8f3;
+      border: 1px solid #e6dec8;
+      border-left: 4px solid var(--gold-deep);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+    .intro-box p { margin-bottom: 10px; }
+    .intro-box p:last-child { margin-bottom: 0; }
+
+    .parties-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 18px 0 26px;
+    }
+    .party-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      background: #fcfcfb;
+    }
+    .party-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 4px;
+    }
+    .party-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .party-card p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .clause {
+      margin-bottom: 22px;
+    }
+    .clause h2 {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: #120d1a;
+      border-bottom: 1px solid #ece8dc;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+    .clause p {
+      margin-bottom: 10px;
+    }
+    .clause h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 14px 0 6px;
+    }
+    .clause ul, .clause ol {
+      padding-left: 22px;
+      margin-bottom: 10px;
+    }
+    .clause li {
+      margin-bottom: 4px;
+    }
+
+    .fee-highlight {
+      background: #faf7ee;
+      border: 1px solid #e5d5a7;
+      border-radius: 8px;
+      padding: 14px 18px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: #120d1a;
+      margin: 12px 0 16px;
+    }
+
+    .pay-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 16px;
+      font-size: 13.5px;
+    }
+    .pay-table th {
+      background: #171122;
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .pay-table th:last-child, .pay-table td:last-child { text-align: right; }
+    .pay-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pay-table tr:nth-child(even) td { background: #fafaf8; }
+
+    .summary-card {
+      background: #171122;
+      color: #f8f5ee;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-top: 26px;
+      border: 1px solid rgba(229, 185, 76, 0.4);
+    }
+    .summary-card h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px 20px;
+      font-size: 13.5px;
+    }
+    .summary-grid div span {
+      color: #bfb6ce;
+      display: block;
+      font-size: 11.5px;
+    }
+    .summary-grid div strong {
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    /* Signatures Block inside Document */
+    .signatures-section {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 2px solid #e7e2d4;
+      break-inside: avoid;
+    }
+    .signatures-section h2 {
+      font-family: var(--serif);
+      font-size: 17px;
+      margin-bottom: 16px;
+      color: #120d1a;
+    }
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .sig-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      background: #fcfcfb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 215px;
+    }
+    .sig-box-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 10px;
+    }
+    .sig-visual {
+      height: 76px;
+      border-bottom: 1.5px solid #334155;
+      margin: 10px 0 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding-bottom: 4px;
+    }
+    .sig-visual img {
+      max-height: 70px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .sig-placeholder {
+      font-size: 12.5px;
+      color: #94a3b8;
+      font-style: italic;
+      padding-bottom: 6px;
+    }
+    .sig-fields {
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.65;
+    }
+    .sig-fields strong { color: #0f172a; }
+    .verified-stamp {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    /* Interactive Sign & Pay Panel */
+    .sign-panel {
+      margin-top: 24px;
+      background: #171122;
+      color: #f8f5ee;
+      border-radius: 12px;
+      border: 1px solid rgba(229, 185, 76, 0.45);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
+      padding: 28px 32px;
+    }
+    .sign-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(229, 185, 76, 0.2);
+    }
+    .sign-panel-head h2 {
+      font-family: var(--serif);
+      font-size: 21px;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .sign-panel-head p {
+      font-size: 13.5px;
+      color: #ccc3d8;
+    }
+    .amount-badge {
+      background: rgba(229, 185, 76, 0.14);
+      border: 1px solid rgba(229, 185, 76, 0.45);
+      border-radius: 8px;
+      padding: 10px 16px;
+      text-align: right;
+    }
+    .amount-badge span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .amount-badge strong {
+      font-size: 19px;
+      color: #ffffff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e6dff0;
+    }
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .field input:focus {
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .field input::placeholder { color: #8c839c; }
+
+    .pad-wrap {
+      margin-bottom: 16px;
+    }
+    .pad-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .pad-header label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e6dff0;
+    }
+    .btn-clear {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e6dff0;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-clear:hover { border-color: var(--gold); color: var(--gold); }
+
+    .canvas-box {
+      position: relative;
+      background: #ffffff;
+      border-radius: 8px;
+      border: 2px dashed #cbd5e1;
+      height: 155px;
+      overflow: hidden;
+      touch-action: none;
+    }
+    canvas#sigCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+    .canvas-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      color: #94a3b8;
+      font-size: 13.5px;
+    }
+    .canvas-hint.hidden { display: none; }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: #d7cfe3;
+      cursor: pointer;
+    }
+    .consent-row input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary-pay {
+      flex: 1;
+      min-width: 240px;
+      padding: 15px 22px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, #f3cb63 0%, #dca429 100%);
+      color: #120c1b;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(229, 185, 76, 0.25);
+    }
+    .btn-primary-pay:hover { filter: brightness(1.05); }
+    .btn-primary-pay:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .form-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      min-height: 20px;
+    }
+    .form-msg.error { color: #fca5a5; }
+    .form-msg.ok { color: #86efac; }
+
+    .stripe-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #9f95b0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 720px) {
+      .doc-header { padding: 22px 20px; }
+      .doc-body { padding: 24px 20px 30px; font-size: 14px; }
+      .parties-cards, .sig-grid, .form-grid { grid-template-columns: 1fr; }
+      .sign-panel { padding: 22px 18px; }
+    }
+
+    @media print {
+      @page { size: letter; margin: 0.55in; }
+      body {
+        background: #ffffff !important;
+        padding: 0;
+        color: #111827;
+      }
+      .top-bar, .sign-panel, .status-banner { display: none !important; }
+      .wrap { max-width: 100%; margin: 0; padding: 0; }
+      .paper {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+      }
+      .doc-header {
+        background: #120d1a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 18px 24px;
+      }
+      .doc-body { padding: 20px 8px 8px; font-size: 11.5pt; }
+      .summary-card {
+        background: #171122 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .pay-table th {
+        background: #171122 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .clause { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-meta">
+        <span class="contract-code">CONTRATO DLL-LBJ-2026-01</span>
+        <div class="step-pills">
+          <span class="pill done" id="pillRead">1. Revisión</span>
+          <span class="pill active" id="pillSign">2. Firma Digital</span>
+          <span class="pill" id="pillPay">3. Pago Primer Mes ($1,000)</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-outline-light" onclick="window.print()">Imprimir / PDF</button>
+        <a href="#sign-panel" class="btn-gold-sm" id="topJumpBtn">Firmar y Pagar →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Dynamic Status Banner -->
+    <div class="status-banner" id="statusBanner">
+      <div>
+        <div class="banner-title" id="bannerTitle"></div>
+        <div class="banner-sub" id="bannerSub"></div>
+      </div>
+      <div class="top-actions" id="bannerActions"></div>
+    </div>
+
+    <!-- Official Legal Contract Paper -->
+    <article class="paper" id="contractDocument">
+      <div class="doc-header">
+        <div class="logos-row">
+          <div class="logo-box">
+            <img src="/hola/img/dame-la-letra-logo.png" alt="Dame la Letra LLC" class="logo-dll" />
+          </div>
+          <div class="logo-box">
+            <img src="/hola/img/logos/la-bonita.webp" alt="La Bonita Joyería" class="logo-lb" />
+          </div>
+        </div>
+        <div class="doc-kicker">Acuerdo Profesional · Louisville, Kentucky · 17 de Noviembre de 2026</div>
+        <h1 class="doc-title">CONTRATO DE PRESTACIÓN DE SERVICIOS DE MARKETING DIGITAL Y GESTIÓN DE E-COMMERCE</h1>
+        <div class="doc-subtitle">ENTRE: LA BONITA JOYERÍA (EL CLIENTE) Y DAME LA LETRA LLC (EL PRESTADOR DE SERVICIOS)</div>
+      </div>
+
+      <div class="doc-body">
+        <div class="intro-box">
+          <p>
+            En la ciudad de <strong>Louisville</strong>, Estado de <strong>Kentucky</strong>, a fecha <strong>17 / 11 / 2026</strong>, se celebra el presente contrato de prestación de servicios profesionales entre las siguientes partes:
+          </p>
+          <p>
+            <strong>EL CLIENTE:</strong> La Bonita Joyería, representada por <strong id="docRepInline">su representante autorizado</strong>, en adelante denominado <strong>EL CLIENTE</strong>.
+          </p>
+          <p>
+            <strong>EL PRESTADOR:</strong> Dame la Letra LLC, representada por <strong>Miguel Sosa</strong>, en adelante denominado <strong>EL PRESTADOR</strong>.
+          </p>
+          <p>Ambas partes acuerdan celebrar el presente contrato bajo los siguientes términos y condiciones:</p>
+        </div>
+
+        <div class="parties-cards">
+          <div class="party-card">
+            <div class="party-tag">EL CLIENTE</div>
+            <h3>La Bonita Joyería</h3>
+            <p>
+              Representante: <strong id="cardClientRep">Por completar al firmar</strong><br />
+              Cargo: <span id="cardClientRole">Representante autorizado</span><br />
+              Ciudad / Estado: Louisville, Kentucky
+            </p>
+          </div>
+          <div class="party-card">
+            <div class="party-tag">EL PRESTADOR</div>
+            <h3>Dame la Letra LLC</h3>
+            <p>
+              Representante: <strong>Miguel Sosa</strong><br />
+              2901 Abigail Dr., Louisville, KY · EIN: 33-4193156<br />
+              Tel: (502) 658-7853 · damelaletra@gmail.com
+            </p>
+          </div>
+        </div>
+
+        <section class="clause">
+          <h2>PRIMERA. OBJETO DEL CONTRATO</h2>
+          <p>EL PRESTADOR se compromete a proporcionar a EL CLIENTE servicios integrales de marketing digital, posicionamiento online, gestión de publicidad y administración de su plataforma de comercio electrónico Shopify, con el objetivo de fortalecer la presencia digital de La Bonita Joyería, atraer nuevos clientes y potenciar sus ventas online.</p>
+        </section>
+
+        <section class="clause">
+          <h2>SEGUNDA. ALCANCE DE LOS SERVICIOS</h2>
+          <p>Los servicios contratados comprenden las siguientes áreas:</p>
+
+          <h3>1. Estrategia y planificación digital</h3>
+          <ul>
+            <li>Desarrollo de estrategias de crecimiento y posicionamiento.</li>
+            <li>Planificación de campañas comerciales y promocionales.</li>
+            <li>Análisis de competencia y oportunidades de mercado.</li>
+            <li>Definición de objetivos e indicadores de rendimiento.</li>
+          </ul>
+
+          <h3>2. SEO y posicionamiento</h3>
+          <ul>
+            <li>Optimización SEO de la tienda Shopify.</li>
+            <li>Investigación y aplicación de palabras clave.</li>
+            <li>Optimización de productos, colecciones e imágenes.</li>
+            <li>SEO técnico y posicionamiento local en Google.</li>
+            <li>Seguimiento del tráfico y visibilidad orgánica.</li>
+          </ul>
+
+          <h3>3. Gestión de publicidad digital</h3>
+          <ul>
+            <li>Administración de campañas en Meta Ads, Google Ads y TikTok Ads (así como otras plataformas publicitarias activadas según la estrategia).</li>
+            <li>Creación y optimización de anuncios.</li>
+            <li>Segmentación de audiencias.</li>
+            <li>Campañas de captación, ventas y remarketing.</li>
+            <li>Seguimiento y optimización del rendimiento publicitario.</li>
+          </ul>
+
+          <h3>4. Gestión de redes sociales</h3>
+          <ul>
+            <li>Planificación y estrategia de contenido.</li>
+            <li>Diseño y producción de publicaciones, Stories, Reels y videos cortos para TikTok.</li>
+            <li>Gestión de Instagram, Facebook y TikTok.</li>
+            <li>Apertura, configuración y gestión de otras redes sociales (como Pinterest u otras plataformas relevantes), en caso de considerarse necesario para el crecimiento de la marca.</li>
+            <li>Campañas de temporada, fechas especiales y promociones.</li>
+            <li>Creación de contenido comercial y de posicionamiento de marca.</li>
+          </ul>
+          <p>La frecuencia, el formato y el volumen de publicaciones se determinarán según la estrategia, las necesidades comerciales y el calendario promocional de cada período.</p>
+
+          <h3>5. Administración de Shopify</h3>
+          <ul>
+            <li>Gestión y actualización del catálogo de productos.</li>
+            <li>Edición y optimización de fotografías.</li>
+            <li>Redacción de descripciones comerciales.</li>
+            <li>Organización de colecciones y categorías.</li>
+            <li>Actualización de banners y contenido promocional.</li>
+            <li>Mejoras en diseño, navegación y experiencia de compra.</li>
+          </ul>
+
+          <h3>6. Analítica y seguimiento</h3>
+          <ul>
+            <li>Seguimiento de Google Analytics y Search Console.</li>
+            <li>Análisis de tráfico, comportamiento y conversiones.</li>
+            <li>Evaluación del rendimiento de campañas.</li>
+            <li>Elaboración de reportes periódicos y recomendaciones.</li>
+          </ul>
+        </section>
+
+        <section class="clause">
+          <h2>TERCERA. DIAGNÓSTICO INICIAL Y PLAN DE TRABAJO</h2>
+          <p>Una vez firmado el contrato y recibido el primer pago, las partes coordinarán una reunión inicial de trabajo.</p>
+          <p>En dicha reunión se analizará la situación actual de La Bonita Joyería, incluyendo:</p>
+          <ul>
+            <li>Ventas y rendimiento de la tienda online.</li>
+            <li>Tráfico web y fuentes de adquisición.</li>
+            <li>Comportamiento de los clientes y conversiones.</li>
+            <li>Rendimiento de las redes sociales.</li>
+            <li>Historial de campañas publicitarias.</li>
+            <li>Catálogo de productos y oportunidades comerciales.</li>
+          </ul>
+          <p>A partir de este diagnóstico, EL PRESTADOR establecerá las prioridades, objetivos e indicadores de rendimiento para los primeros 90 días.</p>
+          <p>El período inicial se organizará en tres etapas:</p>
+          <ul>
+            <li><strong>Mes 1 – Diagnóstico y optimización:</strong> auditoría, configuración, planificación y correcciones prioritarias.</li>
+            <li><strong>Mes 2 – Implementación y captación:</strong> ejecución de campañas, posicionamiento, contenido y generación de tráfico cualificado.</li>
+            <li><strong>Mes 3 – Evaluación y optimización:</strong> análisis de resultados, identificación de oportunidades y ajustes estratégicos.</li>
+          </ul>
+          <p>Al finalizar los primeros 90 días, ambas partes podrán evaluar el desempeño y acordar las prioridades del siguiente período.</p>
+        </section>
+
+        <section class="clause">
+          <h2>CUARTA. HONORARIOS Y OBLIGACIONES DE PAGO</h2>
+          <p>EL CLIENTE se compromete a pagar a EL PRESTADOR la cantidad de:</p>
+          <div class="fee-highlight">MIL DÓLARES ESTADOUNIDENSES (USD $1,000.00) MENSUALES.</div>
+          <p>Los pagos se realizarán por adelantado, al inicio de cada período mensual de servicio.</p>
+          <p>El primer pago deberá efectuarse al momento de la firma del presente contrato y antes del comienzo de los trabajos.</p>
+          <p>El calendario de pagos será el siguiente:</p>
+          <table class="pay-table">
+            <thead>
+              <tr>
+                <th>Pago</th>
+                <th>Fecha de vencimiento</th>
+                <th>Importe</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primer mes</strong></td>
+                <td>Fecha de firma e inicio (17 / 11 / 2026)</td>
+                <td><strong>$1,000.00 USD</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Segundo mes</strong></td>
+                <td>17 / 12 / 2026</td>
+                <td><strong>$1,000.00 USD</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Tercer mes</strong></td>
+                <td>17 / 01 / 2027</td>
+                <td><strong>$1,000.00 USD</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Cuarto mes (renovación)</strong></td>
+                <td>17 / 02 / 2027</td>
+                <td><strong>$1,000.00 USD</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Los pagos posteriores continuarán realizándose mensualmente en la misma fecha de inicio de cada período de servicio.</p>
+          <p>En caso de retraso superior a cinco (5) días calendario, EL PRESTADOR podrá suspender temporalmente los servicios hasta recibir el pago correspondiente, previa notificación al CLIENTE.</p>
+          <p>La suspensión por falta de pago no elimina las obligaciones económicas pendientes.</p>
+        </section>
+
+        <section class="clause">
+          <h2>QUINTA. GASTOS Y SERVICIOS NO INCLUIDOS</h2>
+          <p>Los honorarios establecidos no incluyen:</p>
+          <ul>
+            <li>Presupuesto publicitario de Meta Ads, Google Ads, TikTok Ads u otras plataformas publicitarias.</li>
+            <li>Suscripciones a aplicaciones y herramientas de terceros.</li>
+            <li>Servicios externos de fotografía y producción audiovisual presencial.</li>
+            <li>Desarrollos técnicos especiales o funcionalidades de programación adicionales.</li>
+            <li>Compra de dominios, aplicaciones, licencias o servicios externos.</li>
+          </ul>
+          <p>Estos gastos serán asumidos directamente por EL CLIENTE, previa coordinación y aprobación.</p>
+          <p>Las producciones presenciales, proyectos especiales y trabajos que excedan el alcance habitual del servicio serán presupuestados por separado y requerirán aprobación previa.</p>
+        </section>
+
+        <section class="clause">
+          <h2>SEXTA. OBLIGACIONES DEL CLIENTE</h2>
+          <p>EL CLIENTE se compromete a:</p>
+          <ol>
+            <li>Proporcionar los accesos necesarios a Shopify, redes sociales, Google y plataformas publicitarias.</li>
+            <li>Facilitar fotografías, información, precios, inventario y características de los productos.</li>
+            <li>Proporcionar información comercial veraz y actualizada.</li>
+            <li>Revisar y aprobar los materiales que requieran autorización antes de su publicación.</li>
+            <li>Mantener los pagos de publicidad y servicios externos al día.</li>
+            <li>Colaborar con EL PRESTADOR para facilitar la ejecución de la estrategia.</li>
+          </ol>
+          <p>Los retrasos en la entrega de información, materiales o aprobaciones podrán afectar los tiempos de ejecución.</p>
+        </section>
+
+        <section class="clause">
+          <h2>SÉPTIMA. OBLIGACIONES DEL PRESTADOR</h2>
+          <p>EL PRESTADOR se compromete a:</p>
+          <ol>
+            <li>Ejecutar los servicios descritos con profesionalidad y diligencia.</li>
+            <li>Desarrollar y aplicar las estrategias acordadas.</li>
+            <li>Mantener una comunicación razonable con EL CLIENTE sobre el desarrollo del trabajo.</li>
+            <li>Realizar seguimiento y optimización de las acciones implementadas.</li>
+            <li>Proteger la confidencialidad de la información y los accesos proporcionados.</li>
+            <li>Presentar información sobre el desempeño y los resultados de las actividades realizadas.</li>
+          </ol>
+          <p>EL PRESTADOR no garantiza un volumen específico de ventas, ingresos, posiciones en buscadores o conversiones, ya que estos resultados dependen de factores externos, competencia, demanda y comportamiento del mercado.</p>
+        </section>
+
+        <section class="clause">
+          <h2>OCTAVA. DURACIÓN Y RENOVACIÓN</h2>
+          <p>El presente contrato tendrá una duración inicial de tres (3) meses, contados a partir de la fecha de inicio acordada por ambas partes.</p>
+          <p><strong>Fecha de inicio:</strong> 17 / 11 / 2026</p>
+          <p>Una vez concluido el período inicial, el contrato se renovará automáticamente por períodos sucesivos de tres (3) meses, manteniendo las mismas condiciones económicas y de servicio, salvo que ambas partes acuerden modificaciones.</p>
+          <p>Cualquiera de las partes podrá comunicar su intención de no renovar mediante notificación escrita con al menos quince (15) días calendario de anticipación a la finalización del período vigente.</p>
+        </section>
+
+        <section class="clause">
+          <h2>NOVENA. TERMINACIÓN ANTICIPADA</h2>
+          <p>Cualquiera de las partes podrá solicitar la terminación anticipada del contrato por incumplimiento sustancial de las obligaciones aquí establecidas.</p>
+          <p>La parte afectada deberá notificar por escrito el incumplimiento y conceder un plazo de diez (10) días calendario para subsanarlo, siempre que sea susceptible de corrección.</p>
+          <p>En caso de terminación, EL CLIENTE deberá abonar los servicios prestados y cualquier importe vencido hasta la fecha efectiva de terminación.</p>
+          <p>Las partes podrán acordar por escrito una terminación anticipada por mutuo consentimiento.</p>
+        </section>
+
+        <section class="clause">
+          <h2>DÉCIMA. PROPIEDAD INTELECTUAL Y ACCESOS</h2>
+          <p>Los materiales creativos y contenidos desarrollados específicamente para EL CLIENTE y pagados íntegramente bajo este contrato serán propiedad de EL CLIENTE, una vez satisfechas las obligaciones económicas correspondientes.</p>
+          <p>Las herramientas, metodologías, procesos, plantillas y recursos preexistentes de EL PRESTADOR seguirán siendo de su propiedad.</p>
+          <p>Las cuentas, plataformas, dominios y activos digitales de La Bonita Joyería permanecerán bajo titularidad del CLIENTE.</p>
+          <p>EL PRESTADOR utilizará los accesos exclusivamente para ejecutar los servicios contratados.</p>
+        </section>
+
+        <section class="clause">
+          <h2>UNDÉCIMA. CONFIDENCIALIDAD</h2>
+          <p>Ambas partes se comprometen a mantener la confidencialidad de la información comercial, financiera, estratégica, técnica y de clientes a la que tengan acceso durante la relación contractual.</p>
+          <p>Esta obligación continuará vigente incluso después de la terminación del contrato.</p>
+        </section>
+
+        <section class="clause">
+          <h2>DUODÉCIMA. MODIFICACIONES Y ACUERDOS ADICIONALES</h2>
+          <p>Cualquier modificación del alcance de los servicios, honorarios o condiciones de este contrato deberá realizarse por escrito y contar con la aceptación de ambas partes.</p>
+          <p>Los servicios adicionales no contemplados expresamente en este documento podrán presupuestarse y contratarse de manera independiente.</p>
+        </section>
+
+        <section class="clause">
+          <h2>DECIMOTERCERA. LEGISLACIÓN APLICABLE</h2>
+          <p>El presente contrato se regirá por las leyes del Estado de <strong>Kentucky</strong>, Estados Unidos, y cualquier controversia será tratada conforme a la legislación aplicable.</p>
+          <p>Ambas partes manifiestan haber leído y comprendido las condiciones establecidas y aceptan voluntariamente su contenido.</p>
+        </section>
+
+        <!-- Summary Box -->
+        <div class="summary-card">
+          <h3>Resumen Económico del Acuerdo</h3>
+          <div class="summary-grid">
+            <div><span>Honorarios mensuales</span><strong>$1,000.00 USD</strong></div>
+            <div><span>Período inicial</span><strong>3 meses (Inicio: 17/11/2026)</strong></div>
+            <div><span>Compromiso económico inicial</span><strong>$3,000.00 USD</strong></div>
+            <div><span>Forma de pago</span><strong>Mensual y anticipada</strong></div>
+            <div><span>Primer pago</span><strong>Al firmar, antes del inicio ($1,000 USD)</strong></div>
+            <div><span>Renovación y aviso</span><strong>Automática c/ 3 meses · Aviso 15 días</strong></div>
+          </div>
+        </div>
+
+        <!-- Signatures Block -->
+        <section class="signatures-section">
+          <h2>FIRMAS</h2>
+          <div class="sig-grid">
+            <div class="sig-box">
+              <div>
+                <div class="sig-box-title">EL CLIENTE – LA BONITA JOYERÍA</div>
+                <div class="sig-visual" id="clientSigRender">
+                  <span class="sig-placeholder">Pendiente de firma digital abajo</span>
+                </div>
+              </div>
+              <div class="sig-fields">
+                <div><strong>Nombre:</strong> <span id="docSigName">________________________________</span></div>
+                <div><strong>Cargo:</strong> <span id="docSigRole">________________________________</span></div>
+                <div><strong>Fecha:</strong> <span id="docSigDate">17 / 11 / 2026</span></div>
+                <div id="clientStampWrap" class="hidden">
+                  <span class="verified-stamp" id="clientStampText">✓ Firma digital registrada</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sig-box">
+              <div>
+                <div class="sig-box-title">EL PRESTADOR – DAME LA LETRA LLC</div>
+                <div class="sig-visual">
+                  <svg viewBox="0 0 260 66" width="210" height="58" aria-label="Firma Miguel Sosa">
+                    <path d="M14 48 C20 20, 28 12, 30 44 C32 22, 46 14, 46 44 C48 34, 56 32, 62 42 C68 48, 76 34, 84 40 C92 45, 98 20, 102 16 C104 28, 98 44, 110 43 C120 42, 128 31, 134 38 C140 44, 154 22, 166 24 C156 32, 150 44, 168 42 C182 40, 192 31, 202 39 C212 46, 226 32, 244 37" fill="none" stroke="#1e293b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+              <div class="sig-fields">
+                <div><strong>Nombre / Empresa:</strong> Dame la Letra LLC</div>
+                <div><strong>Representante:</strong> Miguel Sosa</div>
+                <div><strong>Fecha:</strong> 17 / 11 / 2026</div>
+                <div><span class="verified-stamp">✓ Emitido por Dame la Letra LLC</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Interactive Signature & Stripe Payment Panel -->
+    <section class="sign-panel" id="sign-panel">
+      <div class="sign-panel-head">
+        <div>
+          <h2 id="panelTitle">Firma Digital y Pago del Primer Mes</h2>
+          <p id="panelSub">Completa tus datos, dibuja tu firma y continúa a Stripe para realizar el pago inicial de $1,000 USD.</p>
+        </div>
+        <div class="amount-badge">
+          <span>Pago Inicial (Mes 1)</span>
+          <strong>$1,000.00 USD</strong>
+        </div>
+      </div>
+
+      <!-- State A: Form to Sign -->
+      <form id="signForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="signerName">Nombre completo de quien firma *</label>
+            <input type="text" id="signerName" name="signerName" placeholder="Ej. Nombre del propietario o representante" required maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="signerRole">Cargo en La Bonita Joyería *</label>
+            <input type="text" id="signerRole" name="signerRole" placeholder="Ej. Propietario / Gerente General" value="Representante Autorizado" required maxlength="120" />
+          </div>
+          <div class="field full">
+            <label for="signerEmail">Correo electrónico (opcional, para recibir confirmación y factura de Stripe)</label>
+            <input type="email" id="signerEmail" name="signerEmail" placeholder="correo@labonitajewelry.com" />
+          </div>
+        </div>
+
+        <div class="pad-wrap">
+          <div class="pad-header">
+            <label>Firma manuscrita digital *</label>
+            <button type="button" class="btn-clear" id="clearSigBtn">Limpiar firma</button>
+          </div>
+          <div class="canvas-box">
+            <canvas id="sigCanvas"></canvas>
+            <div class="canvas-hint" id="canvasHint">Dibuja tu firma aquí con el dedo o el mouse</div>
+          </div>
+        </div>
+
+        <label class="consent-row">
+          <input type="checkbox" id="acceptTerms" required />
+          <span>Confirmo que he leído íntegramente el <strong>Contrato de Prestación de Servicios (DLL-LBJ-2026-01)</strong> y autorizo mi firma electrónica en representación de <strong>La Bonita Joyería</strong>.</span>
+        </label>
+
+        <div class="cta-row">
+          <button type="submit" class="btn-primary-pay" id="signAndPayBtn">
+            Firmar Contrato y Pagar $1,000 USD con Stripe →
+          </button>
+        </div>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+
+      <!-- State B: Already Signed (Waiting Payment or Paid) -->
+      <div id="signedActionsBox" class="hidden">
+        <div class="cta-row">
+          <a href="https://buy.stripe.com/bJe4gy4Vp9yc6fSchH5kk00" class="btn-primary-pay" id="directPayLink">
+            Completar Pago de $1,000.00 USD en Stripe →
+          </a>
+          <button type="button" class="btn-outline-light" onclick="window.print()" style="padding: 15px 20px;">
+            Descargar / Imprimir PDF
+          </button>
+        </div>
+        <div class="form-msg ok" id="signedMsg"></div>
+      </div>
+
+      <div class="stripe-note">
+        <span>🔒 Pago procesado de forma segura por <strong>Stripe</strong> a nombre de <strong>Dame la Letra LLC</strong> (sin impuestos adicionales · $1,000.00 USD).</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const SLUG = "la-bonita";
+      const FALLBACK_PAYMENT_URL = "https://buy.stripe.com/bJe4gy4Vp9yc6fSchH5kk00";
+
+      const signerNameEl = document.getElementById("signerName");
+      const signerRoleEl = document.getElementById("signerRole");
+      const signerEmailEl = document.getElementById("signerEmail");
+      const acceptTermsEl = document.getElementById("acceptTerms");
+      const signForm = document.getElementById("signForm");
+      const signAndPayBtn = document.getElementById("signAndPayBtn");
+      const formMsg = document.getElementById("formMsg");
+
+      const signedActionsBox = document.getElementById("signedActionsBox");
+      const directPayLink = document.getElementById("directPayLink");
+      const signedMsg = document.getElementById("signedMsg");
+
+      const docRepInline = document.getElementById("docRepInline");
+      const cardClientRep = document.getElementById("cardClientRep");
+      const cardClientRole = document.getElementById("cardClientRole");
+      const docSigName = document.getElementById("docSigName");
+      const docSigRole = document.getElementById("docSigRole");
+      const docSigDate = document.getElementById("docSigDate");
+      const clientSigRender = document.getElementById("clientSigRender");
+      const clientStampWrap = document.getElementById("clientStampWrap");
+      const clientStampText = document.getElementById("clientStampText");
+
+      const pillSign = document.getElementById("pillSign");
+      const pillPay = document.getElementById("pillPay");
+      const topJumpBtn = document.getElementById("topJumpBtn");
+      const statusBanner = document.getElementById("statusBanner");
+      const bannerTitle = document.getElementById("bannerTitle");
+      const bannerSub = document.getElementById("bannerSub");
+      const bannerActions = document.getElementById("bannerActions");
+      const panelTitle = document.getElementById("panelTitle");
+      const panelSub = document.getElementById("panelSub");
+
+      // Canvas Signature Pad
+      const canvas = document.getElementById("sigCanvas");
+      const canvasHint = document.getElementById("canvasHint");
+      const clearSigBtn = document.getElementById("clearSigBtn");
+      const ctx = canvas.getContext("2d");
+      let drawing = false;
+      let hasDrawn = false;
+      let lastPoint = null;
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(140, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = "#0f172a";
+      }
+
+      resizeCanvas();
+      window.addEventListener("resize", () => {
+        if (!hasDrawn) resizeCanvas();
+      });
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        };
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        lastPoint = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(lastPoint.x, lastPoint.y);
+        ctx.lineTo(lastPoint.x + 0.01, lastPoint.y + 0.01);
+        ctx.stroke();
+        if (!hasDrawn) {
+          hasDrawn = true;
+          canvasHint.classList.add("hidden");
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!drawing) return;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(lastPoint.x, lastPoint.y);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        lastPoint = pos;
+      });
+
+      function stopDrawing() {
+        drawing = false;
+        lastPoint = null;
+      }
+      canvas.addEventListener("pointerup", stopDrawing);
+      canvas.addEventListener("pointercancel", stopDrawing);
+
+      clearSigBtn.addEventListener("click", () => {
+        const rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        hasDrawn = false;
+        canvasHint.classList.remove("hidden");
+      });
+
+      // Live preview in document while typing
+      function syncLiveInputs() {
+        const name = signerNameEl.value.trim();
+        const role = signerRoleEl.value.trim();
+        docRepInline.textContent = name ? `${name} (${role || "Representante"})` : "su representante autorizado";
+        cardClientRep.textContent = name || "Por completar al firmar";
+        cardClientRole.textContent = role || "Representante autorizado";
+        docSigName.textContent = name || "________________________________";
+        docSigRole.textContent = role || "________________________________";
+      }
+      signerNameEl.addEventListener("input", syncLiveInputs);
+      signerRoleEl.addEventListener("input", syncLiveInputs);
+
+      function formatDateEs(iso) {
+        if (!iso) return "17 / 11 / 2026";
+        try {
+          return new Date(iso).toLocaleString("es-US", {
+            dateStyle: "medium",
+            timeStyle: "short"
+          });
+        } catch {
+          return iso;
+        }
+      }
+
+      function applyContractState(contract) {
+        if (!contract) return;
+        const payUrl = contract.paymentUrl || FALLBACK_PAYMENT_URL;
+        directPayLink.href = payUrl;
+
+        if (contract.signed) {
+          docRepInline.textContent = `${contract.signerName} (${contract.signerRole || "Representante"})`;
+          cardClientRep.textContent = contract.signerName;
+          cardClientRole.textContent = contract.signerRole || "Representante Autorizado";
+          docSigName.textContent = contract.signerName;
+          docSigRole.textContent = contract.signerRole || "Representante Autorizado";
+          docSigDate.textContent = formatDateEs(contract.signedAt);
+
+          if (contract.signatureDataUrl && contract.signatureDataUrl.startsWith("data:image/png;base64,")) {
+            clientSigRender.textContent = "";
+            const img = document.createElement("img");
+            img.src = contract.signatureDataUrl;
+            img.alt = `Firma de ${contract.signerName}`;
+            clientSigRender.appendChild(img);
+          }
+          clientStampWrap.classList.remove("hidden");
+          clientStampText.textContent = `✓ Firmado digitalmente · ${formatDateEs(contract.signedAt)}`;
+
+          pillSign.classList.remove("active");
+          pillSign.classList.add("done");
+          pillSign.textContent = "2. Firmado ✓";
+
+          signForm.classList.add("hidden");
+          signedActionsBox.classList.remove("hidden");
+        }
+
+        if (contract.paid) {
+          pillPay.classList.remove("active");
+          pillPay.classList.add("done");
+          pillPay.textContent = "3. Pagado ✓";
+
+          statusBanner.className = "status-banner visible is-paid";
+          bannerTitle.textContent = "✓ Contrato Firmado y Primer Mes Pagado ($1,000.00 USD)";
+          bannerSub.textContent = contract.signed
+            ? `Firmado por ${contract.signerName} · Pago confirmado vía Stripe (${formatDateEs(contract.paidAt)}).`
+            : `Pago confirmado vía Stripe (${formatDateEs(contract.paidAt)}). Puedes imprimir o guardar tu copia PDF.`;
+          bannerActions.innerHTML = `<button type="button" class="btn-gold-sm" onclick="window.print()">Descargar / Imprimir PDF</button>`;
+
+          topJumpBtn.textContent = "Ver Confirmación";
+          panelTitle.textContent = "Acuerdo Formalizado y Primer Mes Pagado";
+          panelSub.textContent = "El contrato ha sido firmado y el primer pago de $1,000.00 USD fue procesado en Stripe.";
+          directPayLink.classList.add("hidden");
+          signedMsg.textContent = contract.stripeSessionId
+            ? `Referencia Stripe: ${contract.stripeSessionId}`
+            : "Pago registrado correctamente.";
+        } else if (contract.signed) {
+          pillPay.classList.add("active");
+          statusBanner.className = "status-banner visible is-signed";
+          bannerTitle.textContent = "Contrato firmado — Pendiente completar pago del Mes 1 ($1,000 USD)";
+          bannerSub.textContent = `Firmado por ${contract.signerName} el ${formatDateEs(contract.signedAt)}. Solo falta completar el pago en Stripe.`;
+          bannerActions.innerHTML = `<a href="${payUrl}" class="btn-gold-sm">Pagar $1,000 USD en Stripe →</a>`;
+
+          topJumpBtn.href = payUrl;
+          topJumpBtn.textContent = "Pagar $1,000 USD →";
+          panelTitle.textContent = "Firma Registrada — Paso Final: Pago en Stripe";
+          panelSub.textContent = "Tu firma ya quedó guardada en el contrato. Haz clic abajo para completar el pago de $1,000.00 USD.";
+          signedMsg.textContent = `Firmado por ${contract.signerName}. Al completar el pago en Stripe regresarás automáticamente aquí con tu confirmación.`;
+        }
+      }
+
+      async function initContract() {
+        const params = new URLSearchParams(window.location.search);
+        const paidParam = params.get("paid");
+        const sessionId = params.get("session_id");
+
+        if (paidParam === "true" && sessionId && sessionId.startsWith("cs_")) {
+          try {
+            const res = await fetch(`/api/contracts/${SLUG}/confirm-payment`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ sessionId })
+            });
+            const data = await res.json();
+            if (data?.contract) {
+              applyContractState(data.contract);
+              return;
+            }
+          } catch (err) {
+            console.warn("Payment confirm fallback:", err);
+          }
+        }
+
+        try {
+          const res = await fetch(`/api/contracts/${SLUG}`);
+          const data = await res.json();
+          if (data?.contract) {
+            applyContractState(data.contract);
+          }
+        } catch (err) {
+          console.warn("Contract load warning:", err);
+        }
+      }
+
+      signForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        formMsg.textContent = "";
+        formMsg.className = "form-msg";
+
+        const signerName = signerNameEl.value.trim();
+        const signerRole = signerRoleEl.value.trim();
+        const signerEmail = signerEmailEl.value.trim();
+        const acceptedTerms = acceptTermsEl.checked;
+
+        if (!signerName) {
+          formMsg.textContent = "Por favor escribe el nombre completo de quien firma.";
+          formMsg.className = "form-msg error";
+          signerNameEl.focus();
+          return;
+        }
+        if (!hasDrawn) {
+          formMsg.textContent = "Por favor dibuja tu firma manuscrita en el recuadro blanco.";
+          formMsg.className = "form-msg error";
+          return;
+        }
+        if (!acceptedTerms) {
+          formMsg.textContent = "Marca la casilla de aceptación del contrato para continuar.";
+          formMsg.className = "form-msg error";
+          return;
+        }
+
+        signAndPayBtn.disabled = true;
+        signAndPayBtn.textContent = "Guardando firma y conectando con Stripe...";
+
+        try {
+          const signatureDataUrl = canvas.toDataURL("image/png");
+          const res = await fetch(`/api/contracts/${SLUG}/sign`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              signerName,
+              signerRole,
+              signerEmail,
+              acceptedTerms,
+              signatureDataUrl
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data?.success) {
+            throw new Error(data?.error || "No se pudo registrar la firma.");
+          }
+
+          applyContractState(data.contract);
+          const targetUrl = data.paymentUrl || FALLBACK_PAYMENT_URL;
+          formMsg.textContent = "Firma guardada. Redirigiendo a Stripe...";
+          formMsg.className = "form-msg ok";
+          window.location.href = targetUrl;
+        } catch (err) {
+          formMsg.textContent = err.message || "Ocurrió un error al firmar.";
+          formMsg.className = "form-msg error";
+          signAndPayBtn.disabled = false;
+          signAndPayBtn.textContent = "Firmar Contrato y Pagar $1,000 USD con Stripe →";
+        }
+      });
+
+      initContract();
+    })();
+  </script>
+</body>
+</html>
