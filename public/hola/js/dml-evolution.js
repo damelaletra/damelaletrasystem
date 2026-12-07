@@ -1479,6 +1479,14 @@
       cta.innerHTML = L("Abrir Sistema de Marca|Inspect Brand System") + ' <span aria-hidden="true">→</span>';
     });
 
+    // 8b. Update Services & Pricing WhatsApp CTAs
+    d.querySelectorAll(".pkg-cta[data-pkg-wa-es]").forEach(function (cta) {
+      var msg = dmlLang === "en"
+        ? (cta.getAttribute("data-pkg-wa-en") || cta.getAttribute("data-pkg-wa-es"))
+        : cta.getAttribute("data-pkg-wa-es");
+      cta.setAttribute("href", "https://wa.me/15026587853?text=" + encodeURIComponent(msg));
+    });
+
     // 9. Re-render dynamic interactive components
     renderDemoVivo();
     renderAnatomia();
@@ -1670,6 +1678,29 @@
     }
   }
 
+  /* ---------- 7c. Services & Pricing Catalog Filter ---------- */
+  function initPackages() {
+    var filterBtns = d.querySelectorAll("[data-pkg-filter]");
+    var cards = d.querySelectorAll(".pkg-card[data-pkg-cat]");
+    if (!filterBtns.length || !cards.length) return;
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cat = btn.getAttribute("data-pkg-filter") || "all";
+        filterBtns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        cards.forEach(function (card) {
+          var cardCat = card.getAttribute("data-pkg-cat") || "";
+          var show = cat === "all" || cardCat === cat;
+          card.hidden = !show;
+        });
+      });
+    });
+  }
+
   /* ---------- 8. Boot & Event Listeners ---------- */
   function boot() {
     // Bind global ES | EN buttons
@@ -1725,6 +1756,7 @@
     renderAnatomia();
     initSoftwareDeepLink();
     initEditorialSurfaces();
+    initPackages();
     setDmlLang(dmlLang, false);
 
     window.__DML_EVOLUTION = {
